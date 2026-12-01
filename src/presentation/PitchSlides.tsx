@@ -1,6 +1,5 @@
-import { ArrowRight, AudioLines, Box, Check, Gamepad2, GraduationCap, Heart, Layers3, MapPin, NotebookPen, Play, ScanEye, ShieldCheck, Users } from 'lucide-react';
+import { ArrowRight, AudioLines, Box, Check, Gamepad2, GraduationCap, Heart, Layers3, MapPin, NotebookPen, ScanEye, ShieldCheck, Users } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Link } from 'react-router';
 import { asset } from '@/lib/asset';
 import config from './pitch.config.json';
 import { LiveScene, SceneMotion, type PitchWorld } from './LiveScene';
@@ -175,5 +174,14 @@ export function Business() {
 }
 
 export function Future() {
-  return <div className="pitch-content pitch-future-v3"><div className="pitch-closing-copy"><div className="pitch-wordmark"><img src={asset('/favicon.svg')} alt="" /><span>Object<span>Talk</span></span></div><h1>Thank you.</h1><p className="pitch-closing-message">电话和微信：<br /><em>19937199017</em></p><div className="pitch-closing-invitation"><h2>Looking for families to playtest</h2><p>And English classes to pilot with us.</p></div><Link className="pitch-play-link" to={config.playUrl}><Play size={22} /> Try ObjectTalk <ArrowRight size={22} /></Link><span className="pitch-closing-thanks">Team {config.teamName}</span></div><div className="pitch-closing-native"><LiveScene world="study" label="Two players and their shared desk in Cozy Study" /></div></div>;
+  return <div className="pitch-content pitch-future-v3">
+    <div className="pitch-closing-copy">
+      <div className="pitch-wordmark"><img src={asset('/favicon.svg')} alt="" /><span>Object<span>Talk</span></span></div>
+      <h1>Thank you.</h1>
+      <div className="pitch-closing-invitation"><h2>Looking for families to playtest</h2><p>And English classes to pilot with us.</p></div>
+      <div className="pitch-closing-contact"><span>电话和微信</span><p>19937199017</p></div>
+      <span className="pitch-closing-thanks">Team {config.teamName}</span>
+    </div>
+    <div className="pitch-closing-native"><LiveScene world="study" label="Two players and their shared desk in Cozy Study" /></div>
+  </div>;
 }
