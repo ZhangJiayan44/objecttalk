@@ -91,7 +91,7 @@ export function DemoFilm({ source, onEnded }: { source: string; onEnded: () => v
 }
 
 export function Difference() {
-  return <div className="pitch-content pitch-difference-v2"><Heading label="04 / OUR ADVANTAGES & PRODUCT COMPARISON">Co-op gameplay, <em>with AI feedback</em></Heading>
+  return <div className="pitch-content pitch-difference-v2"><Heading label="05 / OUR ADVANTAGES & PRODUCT COMPARISON">Co-op gameplay, <em>with AI feedback</em></Heading>
     <div className="pitch-difference-layout"><div className="pitch-difference-copy">
     <div className="pitch-comparison" role="table" aria-label="Product comparison"><div className="pitch-comparison-row pitch-comparison-head" role="row"><span role="columnheader">Product</span><span role="columnheader">Noun Town</span><span role="columnheader">Duolingo Video Call</span><span role="columnheader" className="pitch-our-column">ObjectTalk</span></div>{[
       ['Practice', 'Vocabulary through exploration', 'Conversation with an AI character', 'English to complete a shared task'],
@@ -104,7 +104,7 @@ export function Difference() {
 }
 
 export function Customers() {
-  return <div className="pitch-content pitch-customers"><Heading label="03 / OUR TARGET USERS">Young learners, <em>supported by adults</em></Heading>
+  return <div className="pitch-content pitch-customers"><Heading label="04 / OUR TARGET USERS">Young learners, <em>supported by adults</em></Heading>
     <div className="pitch-customer-layout"><div className="pitch-customer-copy"><div className="pitch-customer-columns"><article><span><Heart size={25} /> PRIMARY USERS / FAMILIES</span><h2>Children + parents</h2><p>Young English learners who need speaking practice.<br />Parents who want something to do together.</p></article><article><span><GraduationCap size={27} /> PILOT PARTNERS / CLASSES & CLUBS</span><h2>English teachers + learning groups</h2><p>Teachers who need reusable role-play tasks.<br />Small groups that can practise in pairs.</p></article></div><div className="pitch-course-example"><span>FIRST USE CASE / ORDERING FOOD</span><p>A child and parent play customer and server.<br />A teacher can reuse the same task in class.</p></div></div>
     <div className="pitch-classroom-scene"><LiveScene world="cafe" /><div className="pitch-native-caption"><span>CORNER CAFÉ</span><b>Same café. A new conversation.</b></div></div></div>
   </div>;
@@ -120,7 +120,7 @@ const workflow = [
 
 export function Harness() {
   const [selected, setSelected] = useState<'music' | 'fruit'>('fruit');
-  return <div className="pitch-content pitch-harness-v2"><Heading label="07 / TECHNOLOGY & CORE ENGINEERING" sub="Our Scene Agent plans content. Shared game rules check that it is playable.">Scene Agent, <em>backed by game rules</em></Heading>
+  return <div className="pitch-content pitch-harness-v2"><Heading label="08 / TECHNOLOGY & CORE ENGINEERING" sub="Our Scene Agent plans content. Shared game rules check that it is playable.">Scene Agent, <em>backed by game rules</em></Heading>
     <div className="pitch-tech-stack" aria-label="Technology stack"><span>React + TypeScript</span><span>Three.js</span><span>Node.js + Socket.IO</span><span>LLM tools + Hyper3D Rodin</span></div>
     <div className="pitch-pipeline">{workflow.map((step, i) => <div className={`pitch-pipeline-step tone-${step.tone}`} key={step.title}><span className="pitch-step-number">0{i + 1}</span><step.icon size={35} /><h2>{step.title}</h2><p>{step.sub}</p>{i < 4 && <ArrowRight className="pitch-pipeline-arrow" size={26} />}</div>)}</div>
     <div className="pitch-generated-proof"><div><span className="pitch-proof-label"><Check size={20} /> TWO SHIPPED AGENT-MADE LEVELS</span><h2>Music Room<br />Fruit Market</h2><p>Generated assets in supported game templates.<br />All sampled tasks must pass before publication.</p><div className="pitch-scene-switch" role="group" aria-label="Choose a generated scene"><button aria-pressed={selected === 'music'} onClick={() => setSelected('music')}>Music Room</button><button aria-pressed={selected === 'fruit'} onClick={() => setSelected('fruit')}>Fruit Market</button></div></div><div className="pitch-generated-native">{(['fruit', 'music'] as const).map(world => <div key={world} className={`pitch-generated-layer ${selected === world ? 'is-active' : ''}`} aria-hidden={selected !== world} inert={selected !== world}><SceneMotion active={selected === world}><LiveScene world={world} /></SceneMotion></div>)}</div></div>
@@ -139,14 +139,34 @@ const worlds: { id: PitchWorld; title: string; english: string; task: string; ph
 export function ContentWorld() {
   const [selected, setSelected] = useState(2);
   const world = worlds[selected];
-  return <div className="pitch-content pitch-content-world"><Heading label="05 / FEATURES & LIVE SCENES">Speak, act, <em>then review together</em></Heading>
+  return <div className="pitch-content pitch-content-world"><Heading label="06 / FEATURES & LIVE SCENES">Speak, act, <em>then review together</em></Heading>
     <div className="pitch-world-explorer"><div className="pitch-world-menu" role="group" aria-label="Choose a scene">{worlds.map((item, i) => <button aria-pressed={i === selected} key={item.id} onClick={() => setSelected(i)}><span>0{i + 1}</span><div><b>{item.title}</b><small>{item.task}</small></div><ArrowRight size={22} /></button>)}</div><div className="pitch-world-native"><LiveScene key={world.id} world={world.id} /><div className="pitch-native-caption"><span>{world.english.toUpperCase()}</span><b>{world.phrase}</b></div></div></div>
     <div className="pitch-reuse-row"><span><Users /> Human or AI teammate</span><span><AudioLines /> Voice and text</span><span><NotebookPen /> Replay + AI feedback</span><strong>One player sees the goal. The other makes the move.</strong></div>
   </div>;
 }
 
+const feedbackCards = [
+  { image: 'idea', title: 'A compelling idea', description: 'Feedback on building scenes through voice prompts and commands.' },
+  { image: 'speaking', title: 'A reason to speak', description: 'Feedback on the need for more spoken English practice.' },
+  { image: 'engagement', title: 'Play that connects', description: 'Encouragement for playful learning and real-world English.' },
+  { image: 'potential', title: 'Potential to grow', description: 'Encouragement to explore partnerships and reach more learners.' },
+] as const;
+
+export function EarlyFeedback() {
+  return <div className="pitch-content pitch-feedback">
+    <Heading label="03 / EARLY FEEDBACK">Early feedback. <em>Real encouragement.</em></Heading>
+    <div className="pitch-feedback-grid">
+      {feedbackCards.map((card) => <article className="pitch-feedback-card" key={card.image}>
+        <a className="pitch-feedback-image" href={asset(`/pitch/feedback/${card.image}-original.jpg`)} target="_blank" rel="noreferrer" aria-label={`Open full screenshot: ${card.title}`} title="Open full screenshot">
+          <img src={asset(`/pitch/feedback/${card.image}-original.jpg`)} alt={`WeChat message from Stephanie Theng. ${card.description}`} width={1320} height={2120} />
+        </a>
+      </article>)}
+    </div>
+  </div>;
+}
+
 export function Business() {
-  return <div className="pitch-content pitch-business-v2"><Heading label="08 / BUSINESS MODEL & PILOT PLAN">Business model <em>and first pilots</em></Heading>
+  return <div className="pitch-content pitch-business-v2"><Heading label="09 / BUSINESS MODEL & PILOT PLAN">Business model <em>and first pilots</em></Heading>
     <div className="pitch-commercial-layout"><div className="pitch-commercial-main"><div className="pitch-commercial-steps"><span><b>01</b>Community trials</span><ArrowRight /><span><b>02</b>Free scenes</span><ArrowRight /><span><b>03</b>Paid themes</span></div>
       <div className="pitch-revenue-line"><Heart size={31} /><div><span>FAMILIES</span><h2>Scene packs + family subscriptions</h2><p>New themes and harder tasks as kids progress.</p></div></div><div className="pitch-revenue-line"><GraduationCap size={32} /><div><span>CLASSES & CLUBS</span><h2>Curriculum packs + custom scenes</h2><p>Match lesson topics. Reuse in class and at home.</p></div></div>
       <div className="pitch-renewal"><MapPin size={24} /><p>Proposed model:<br /><b>new scenes and tasks to come back to.</b></p></div>

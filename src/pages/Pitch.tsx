@@ -4,7 +4,7 @@ import { asset } from '@/lib/asset';
 import config from '@/presentation/pitch.config.json';
 import { slideFromHash, slides } from '@/presentation/content';
 import { PitchMotionContext, preloadPitchScenes } from '@/presentation/LiveScene';
-import { Business, ContentWorld, Cover, Customers, DemoFilm, Difference, Future, Harness, Problem, Team } from '@/presentation/PitchSlides';
+import { Business, ContentWorld, Cover, Customers, DemoFilm, Difference, EarlyFeedback, Future, Harness, Problem, Team } from '@/presentation/PitchSlides';
 import '@/presentation/pitch.css';
 const retainedPages = slides.flatMap((slide, index) => slide.id === 'harness' || slide.id === 'content' ? [index] : []);
 export default function Pitch() {
@@ -116,6 +116,7 @@ export default function Pitch() {
       case 'hello': return <Cover />;
       case 'team': return <Team />;
       case 'why': return <Problem />;
+      case 'feedback': return <EarlyFeedback />;
       case 'demo': return <DemoFilm source={source} onEnded={() => go(index + 1)} />;
       case 'difference': return <Difference />;
       case 'people': return <Customers />;

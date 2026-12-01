@@ -2,6 +2,7 @@ export const slides = [
   { id: "hello", title: "ObjectTalk: English practice, played together" },
   { id: "team", title: "The ObjectTalk team" },
   { id: "why", title: "Why we built ObjectTalk" },
+  { id: "feedback", title: "Early feedback and encouragement" },
   { id: "people", title: "Who we are building for" },
   { id: "difference", title: "Our advantages and product comparison" },
   { id: "content", title: "What players can do" },

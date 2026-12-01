@@ -246,3 +246,14 @@
 .pitch-engineering-proof b { display: block; font-size: 20px; color: var(--pitch-ink); margin-bottom: 5px; }
 .pitch-harness-v2 .pitch-rodin-credit { font-size: 17px; margin-top: 15px !important; }
 .pitch-harness-v2 .pitch-rodin-credit > span { font-size: 15px; }
+
+/* Early feedback: four framed conversation excerpts with generous whitespace. */
+.pitch-feedback { padding: 48px 48px 92px; }
+.pitch-feedback .pitch-heading { margin-left: 32px; }
+.pitch-feedback .pitch-eyebrow { margin-bottom: 16px !important; }
+.pitch-feedback h1 { font-size: 52px; }
+.pitch-feedback-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
+.pitch-feedback-card { padding: 8px; border: 2px solid var(--pitch-ink); border-radius: 21px; background: #ededed; box-shadow: 5px 5px 0 var(--pitch-ink); }
+.pitch-feedback-image { display: block; }
+.pitch-feedback-image img { display: block; width: 100%; height: auto; object-fit: contain; }
+.pitch-feedback-image:focus-visible { outline-offset: -5px !important; }
